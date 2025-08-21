@@ -73,48 +73,5 @@ h1 {
   border: none;
   border-radius: 8px;
   padding: 10px 22px;
-  font-size: 1rem;
+  /* Reset and base styles */
   font-weight: 600;
-  cursor: pointer;
-  margin-top: 8px;
-  box-shadow: 0 2px 8px rgba(255,126,95,0.10);
-  transition: background 0.3s, transform 0.2s;
-  outline: none;
-}
-.button:hover {
-  background: linear-gradient(90deg, #feb47b 0%, #ff7e5f 100%);
-  transform: scale(1.07);
-}
-.see-more {
-  display: flex;
-  justify-content: center;
-  margin: 32px 0 0 0;
-}
-.favorites {
-  margin-top: 40px;
-  background: #fff7f0;
-  border-radius: 12px;
-  padding: 18px;
-  box-shadow: 0 2px 8px rgba(255,126,95,0.08);
-}
-.favorites h2 {
-  color: #f76b1c;
-  margin-bottom: 12px;
-}
-.favorites-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-.favorites-card {
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(255,126,95,0.10);
-  padding: 10px 16px;
-  min-width: 180px;
-}
-.favorites-card h3 {
-  color: #ff7e5f;
-  font-size: 1.1rem;
-  margin: 0;
-}
