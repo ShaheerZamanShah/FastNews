@@ -67,11 +67,18 @@ h1 {
 .news-card a:hover {
   color: #ff7e5f;
 }
+
 .button {
   background: linear-gradient(90deg, #ff7e5f 0%, #feb47b 100%);
   color: #fff;
   border: none;
   border-radius: 8px;
   padding: 10px 22px;
-  /* Reset and base styles */
   font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 8px;
+  box-shadow: 0 2px 8px rgba(255,126,95,0.10);
+  transition: background 0.3s, transform 0.2s;
+  outline: none;
+}
