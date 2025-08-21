@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from 'react';
 import './App.css';
+import ArticleCard from './ArticleCard';
 
 function App() {
   const [articles, setArticles] = useState([]);
@@ -44,9 +45,6 @@ function App() {
           <nav className="main-nav">
             <ul>
               <li><a href="#">Home</a></li>
-              <li><a href="#">World</a></li>
-              <li><a href="#">Tech</a></li>
-              <li><a href="#">Business</a></li>
             </ul>
           </nav>
           <button className="subscribe-btn">Subscribe</button>
@@ -85,23 +83,14 @@ function App() {
         {tab === 'news' && (
           <section>
             <h2 className="section-title">Top Headlines</h2>
-            <div className="news-grid">
+            <div className="news-grid" style={{gridTemplateColumns: 'repeat(3, 1fr)'}}>
               {articles.slice(1, visibleCount).map(article => (
-                <div key={article.url || article._id} className="news-card">
-                  <div className="card-image">
-                    <img src={article.urlToImage} alt={article.title} />
-                  </div>
-                  <div className="card-content">
-                    <h3>{article.title}</h3>
-                    <div className="card-description">{article.description}</div>
-                    <div className="card-actions">
-                      <a className="read-link" href={article.url} target="_blank" rel="noopener noreferrer">Read more</a>
-                      <button className={`favorite-icon${favorites.some(fav => fav.url === article.url) ? ' favorited' : ''}`} onClick={() => addFavorite(article)}>
-                        &#9733;
-                      </button>
-                    </div>
-                  </div>
-                </div>
+                <ArticleCard
+                  key={article.url || article._id}
+                  article={article}
+                  onFavorite={addFavorite}
+                  isFavorited={favorites.some(fav => fav.url === article.url)}
+                />
               ))}
             </div>
             {visibleCount < articles.length && (
